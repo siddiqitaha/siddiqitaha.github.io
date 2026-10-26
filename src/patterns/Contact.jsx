@@ -19,7 +19,7 @@ export function ContactSplit({ profile }) {
       <div className="md:col-span-7">
         <h2 className="font-head text-3xl font-semibold tracking-tight md:text-4xl">Let's talk.</h2>
         <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">
-          Open to Cloud and Infrastructure roles in Canada (remote or relocation) and the Gulf.
+          Open to Cloud, Infrastructure and AI Security roles in Canada (remote or relocation) and the Gulf.
           Email is the quickest way to reach me.
         </p>
         <div className="mt-7">

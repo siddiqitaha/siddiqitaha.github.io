@@ -41,7 +41,7 @@ export default function Nav() {
               </span>
             )}
           </div>
-          <div className="lbl mt-0.5">Cloud &amp; Systems Engineer</div>
+          <div className="lbl mt-0.5">{profile.title}</div>
         </Link>
 
         <div className="hidden items-center gap-6 lg:flex">

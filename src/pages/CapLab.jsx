@@ -2,7 +2,7 @@ import { skills } from '../data/content'
 import { CAPABILITY_VARIANTS } from '../patterns/Capabilities'
 
 // Internal preview: every Capabilities variant rendered at the real left-rail
-// width (~340px) so we can compare them in context. Route: /#/caplab
+// width (~340px) so we can compare them in context. Route: /caplab
 export default function CapLab() {
   return (
     <div className="mx-auto max-w-content px-6 py-12">

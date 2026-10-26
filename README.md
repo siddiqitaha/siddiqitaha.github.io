@@ -30,8 +30,9 @@ that builds and deploys on every push to `main`.
 2. In the repo: **Settings → Pages → Build and deployment → Source = GitHub Actions**.
 3. Push to `main`. The Action builds and publishes automatically.
 
-Routing uses `HashRouter`, so deep links work on GitHub Pages with no extra config. When you move
-to a custom domain you can switch to `BrowserRouter` for clean URLs.
+Routing uses `BrowserRouter` for clean URLs (`/writing/slug`). GitHub Pages serves
+`public/404.html` for unknown paths, which bounces to `index.html` with the path in the query
+string; `index.html` restores it before React mounts. Old `/#/path` links are redirected too.
 
 ## Tech notes
 

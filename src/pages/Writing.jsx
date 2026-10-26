@@ -15,9 +15,9 @@ export default function Writing() {
     <Section className="py-14">
       <Reveal>
         <p className="lbl">Writing</p>
-        <h1 className="mt-5 font-head text-4xl font-semibold tracking-tight md:text-5xl">Guides & articles.</h1>
+        <h1 className="mt-5 font-head text-4xl font-semibold tracking-tight md:text-5xl">Writing.</h1>
         <p className="mt-4 max-w-xl text-ink-soft">
-          Step-by-step guides and short articles on cloud, systems, and AI infrastructure.
+          Articles on cloud, systems and AI security, written from the work.
         </p>
       </Reveal>
 

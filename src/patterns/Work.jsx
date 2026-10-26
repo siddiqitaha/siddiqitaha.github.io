@@ -123,7 +123,7 @@ export function WorkOgCards({ projects }) {
             <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-70"
               style={{ background: 'radial-gradient(circle at center, rgb(var(--accent) / 0.16), transparent 70%)' }} />
             <div className="flex items-center gap-3">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-[#7c3aed] to-[#0ea5e9] text-white">
+              <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink text-paper">
                 <Icon size={18} />
               </span>
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">{internal ? 'Case study' : 'Open source'}</span>

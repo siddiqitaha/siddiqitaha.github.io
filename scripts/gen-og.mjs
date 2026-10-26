@@ -21,7 +21,15 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n - 1).trimEnd() + '…' 
 
 const pinned = JSON.parse(readFileSync(resolve(__dirname, '../src/data/pinned.json'), 'utf8'))
 
+// Hand-authored case studies that have a repo (mirrors src/data/content.js).
+const caseStudies = [
+  { name: 'mcp-attack-lab', title: 'MCP Attack Lab', sub: 'Five MCP servers, each broken on purpose', tags: ['Python', 'MCP SDK', 'OWASP MCP Top 10'], url: 'github.com/siddiqitaha/mcp-attack-lab' },
+  { name: 'galileo-governed-openclaw', title: 'Galileo-Governed OpenClaw', sub: 'A checkpoint in front of every agent action', tags: ['Agent Control', 'Galileo', 'Splunk', 'Docker'], url: 'github.com/siddiqitaha/galileo-governed-openclaw' },
+  { name: 'ai-body', title: 'The AI Body', sub: 'A local agent built as five swappable parts', tags: ['Python', 'Docker'], url: 'github.com/siddiqitaha/ai-body' },
+]
+
 const cards = [
+  ...caseStudies.map((c) => ({ slug: 'project-' + c.name, kicker: 'Case study', title: c.title, sub: c.sub, tags: c.tags, url: c.url, plain: true, ts: c.title.length > 18 ? 56 : 66 })),
   ...pinned.map((r) => {
     const name = nameOverrides[r.name] || titleize(r.name)
     const tags = r.topics && r.topics.length ? r.topics.slice(0, 4) : r.language ? [r.language] : []

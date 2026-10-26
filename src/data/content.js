@@ -4,7 +4,7 @@ import { nameOverrides } from './nameOverrides.js'
 
 export const profile = {
   name: 'Taha Nasir Siddiqi',
-  title: 'Cloud & Systems Engineer',
+  title: 'Cloud & Systems Engineer · AI Security',
   tagline: 'Secure cloud infrastructure and AI agent security.',
   blurb:
     'Building and securing cloud and Linux infrastructure, and the governance layer in front of AI agents.',
@@ -29,7 +29,7 @@ export const bio = [
   'The last year has been AI infrastructure: a production RAG system over Arabic policy documents that refuses to answer rather than guess, and a security layer that approves or blocks an AI agent\'s tool calls before they run and records every decision. I also keep a lab of deliberately vulnerable MCP servers to test what security scanners actually catch.',
   'At Mannai, a Microsoft partner in Doha, that meant migrating 15+ .NET applications to Azure App Service and AKS, and building an Azure landing zone in Terraform for a government health client: hub-and-spoke networking, a central firewall, Bastion for admin access, and logging collected from every spoke.',
   'At ZIACO I run a 13-service private cloud on one Linux server as the only infrastructure engineer, and I set up the team\'s shared GPU workstation as a jump server so five engineers get their own environment without anyone managing SSH keys by hand.',
-  'Canadian citizen based in Doha, open to Cloud, Systems, Infrastructure, and Solutions roles in Canada (remote or relocation) and the Gulf.',
+  'Canadian citizen based in Doha, open to Cloud, Infrastructure, AI Security and Solutions roles in Canada (remote or relocation) and the Gulf.',
 ]
 
 export const principles = [
@@ -264,7 +264,8 @@ const caseStudies = [
     name: 'Production RAG on real Arabic data',
     icon: 'Search',
     tagline: 'A multilingual RAG system the team built and runs locally on a DGX Spark, with verification loops and a refuse-to-guess design.',
-    stack: ['RAG', 'Qwen3', 'Qdrant', 'GPT-OSS', 'DGX'],
+    stack: ['RAG', 'Qwen3', 'Qdrant', 'GPT-OSS'],
+    result: 'The model was never the hard part. Most of the work went into cleaning real Arabic data and making the system refuse rather than guess.',
     link: '/writing/rag-on-real-arabic-data',
   },
   {
@@ -273,6 +274,7 @@ const caseStudies = [
     icon: 'ShieldCheck',
     tagline: 'A firewall for AI agents the team runs: guardrails, prompt-injection and exfiltration defense, and full observability across many agents.',
     stack: ['DefenseClaw', 'Guardrails', 'OpenTelemetry', 'Splunk'],
+    result: 'Guardrails on what comes in (injection) and what goes out (exfiltration), with every decision on the record in Splunk.',
     link: '/writing/firewall-for-agentic-ai',
   },
 ]

@@ -67,7 +67,7 @@ export default function Home() {
       <Section className="py-14">
         <div className="border-t border-ink pt-10">
           <Reveal>
-            <h2 className="font-head text-3xl font-semibold tracking-tight">Open to Cloud and Infrastructure roles.</h2>
+            <h2 className="font-head text-3xl font-semibold tracking-tight">Open to Cloud, Infrastructure and AI Security roles.</h2>
             <p className="mt-3 max-w-md text-ink-soft">Canadian citizen in Doha, looking at roles in Canada (remote or relocation) and the Gulf. Happy to talk through anything here in more detail.</p>
             <div className="mt-7"><Button href={`mailto:${profile.email}`}>Get in touch <ArrowRight size={16} /></Button></div>
           </Reveal>

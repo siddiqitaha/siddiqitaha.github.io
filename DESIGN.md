@@ -10,8 +10,8 @@ rounded surfaces, and a mono label system. Light by default; dark mode is a visi
 2. **One accent.** IBM blue in light mode, cyan in dark mode, used for links, hover states,
    active nav, the "Open to roles" pill, and small accents on cards. Never under body text.
 3. **Soft, not flat.** Cards use `rounded-lg`/`rounded-xl`, hairline borders, and a subtle
-   lift + shadow on hover. Project cards carry a faint radial accent glow and a gradient icon
-   tile (`#7c3aed → #0ea5e9`, matching the favicon).
+   lift + shadow on hover. Project cards carry a faint radial accent glow and an `ink` icon tile
+   (matching the favicon: ink square, white T, accent dot).
 4. **Mono labels.** Section headers, meta, and row labels use the `.lbl` class: IBM Plex Mono,
    11px, uppercase, 0.12em tracking, `ink.faint`.
 5. **Motion is a whisper.** `Reveal` fades/translates on mount; page transitions are a 250ms
@@ -65,6 +65,6 @@ not included in production builds.
 - Honors `prefers-reduced-motion`.
 
 ## Assets
-- `npm run og` — regenerates social cards into `public/og-images/` and `public/og.png`.
+- `npm run og` — regenerates social cards (case studies + pinned repos) into `public/og-images/` and `public/og.png`.
 - `npm run resume` — renders `scripts/resume.html` to `public/resume.pdf`.
   Both need `npx playwright install chromium` once.

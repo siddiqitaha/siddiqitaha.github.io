@@ -1,7 +1,7 @@
 # UI Pattern Library
 
 Reusable, theme-aware section layouts for this site. **Don't recreate these from scratch** — import
-from `src/patterns/` and pass data. View them all live in the real theme at **`/#/lab`** (hidden route).
+from `src/patterns/` and pass data. View them all live in the real theme at **`/lab`** (dev-only route).
 
 ## Capabilities / skills section — `src/patterns/Capabilities.jsx`
 
