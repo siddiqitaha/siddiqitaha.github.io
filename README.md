@@ -16,7 +16,7 @@ All text lives in [`src/data/content.js`](./src/data/content.js) — profile, sk
 projects, certifications, education. Change it there and the whole site updates.
 
 Add your files to [`public/`](./public/):
-- `resume.pdf` — the "Download Résumé" buttons link to `/resume.pdf`
+- `resume.pdf` — generated from `scripts/resume.html` by `npm run resume` (needs `npx playwright install chromium` once); bump `profile.resumeUrl`'s `?v=` after regenerating
 - LinkedIn URL → set `profile.linkedin` in `content.js`
 
 ## Deploy to GitHub Pages

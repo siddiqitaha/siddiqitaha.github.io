@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Taha Nasir Siddiqi — Résumé</title>
+<style>
+  @page { size: Letter; margin: 0.5in 0.55in; }
+  * { box-sizing: border-box; }
+  body { font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif; color: #111; font-size: 9.3pt; line-height: 1.28; margin: 0; }
+  h1 { font-size: 16pt; margin: 0; letter-spacing: -0.01em; }
+  h1 span { font-weight: 400; color: #333; }
+  .contact { margin: 3px 0 0; color: #333; font-size: 9pt; }
+  h2 { font-size: 9pt; letter-spacing: 0.14em; text-transform: uppercase; margin: 9px 0 3px; padding-bottom: 2px; border-bottom: 1.2px solid #111; }
+  p { margin: 0 0 4px; }
+  ul { margin: 0 0 2px; padding-left: 14px; }
+  li { margin: 0 0 2.5px; }
+  .skills li { margin-bottom: 1.5px; }
+  .role { display: flex; justify-content: space-between; align-items: baseline; margin-top: 7px; }
+  .role b { font-size: 10pt; }
+  .role .r { color: #333; font-size: 9pt; }
+  .co { display: flex; justify-content: space-between; color: #333; font-size: 9pt; margin-bottom: 2px; }
+  .sub { font-style: italic; color: #333; margin: 3px 0 1px; }
+  .proj li { margin-bottom: 3px; }
+  .edu { margin-top: 4px; }
+  .kv { display: flex; justify-content: space-between; }
+</style></head><body>
+
+<h1>TAHA NASIR SIDDIQI <span>| Cloud &amp; Systems Engineer · AI Security</span></h1>
+<p class="contact">Canadian Citizen | Doha, Qatar | +974-3310-5307 | siddiqitaha1@gmail.com | siddiqitaha.github.io | linkedin.com/in/siddiqitaha</p>
+
+<h2>Profile</h2>
+<p>Cloud &amp; Systems Engineer and Canadian citizen, building and securing cloud and Linux infrastructure since 2020: Azure landing zones, identity and access, zero-trust access to self-hosted services, and infrastructure as code. Current focus is AI security: a governance layer that approves or blocks every AI agent tool call, an LLM gateway in front of all models, and MCP security testing against the OWASP MCP Top 10. Previously built the Azure landing zone and Terraform-driven CI/CD that a Microsoft partner in Doha used to migrate enterprise applications to the cloud: hub-and-spoke networking, Azure Firewall, Bastion, Key Vault and central logging.</p>
+
+<h2>Technical Skills</h2>
+<ul class="skills">
+<li><b>Security &amp; Zero Trust:</b> SSO/SAML, Microsoft Entra ID, Conditional Access, RBAC, Azure Key Vault, Azure Firewall, NSGs, Bastion, Private Endpoints, Authelia, LLDAP, Tailscale, UFW</li>
+<li><b>AI Security:</b> agentic AI governance, MCP security, AI red-teaming, AI BOM — Cisco AI Defense, DefenseClaw, Galileo Agent Control, Splunk</li>
+<li><b>Frameworks:</b> OWASP LLM Top 10, OWASP MCP Top 10, MITRE ATLAS</li>
+<li><b>AI Platform:</b> LiteLLM gateway, vLLM, Ollama, Qdrant, ChromaDB, LangChain, LoRA/QLoRA</li>
+<li><b>Cloud &amp; Infrastructure:</b> Microsoft Azure (landing zones, hub-and-spoke VNets), Terraform, ARM templates, Ansible, Linux, Caddy, Cloudflare</li>
+<li><b>Containers &amp; CI/CD:</b> Docker, Docker Compose, Kubernetes (AKS), Helm, Azure DevOps, GitHub Actions, Jenkins</li>
+<li><b>Observability:</b> OpenTelemetry, Grafana, Prometheus, Loki, Splunk, Azure Monitor, Log Analytics</li>
+<li><b>Languages:</b> Python (Flask), PowerShell, Bash, HCL, SQL</li>
+</ul>
+
+<h2>Professional Experience</h2>
+
+<div class="role"><b>Cloud &amp; Infrastructure Engineer</b><span class="r">Nov 2024 – Present</span></div>
+<div class="co"><span>ZIACO Industries Limited</span><span>Remote</span></div>
+<p class="sub">Security</p>
+<ul>
+<li>Built the governance layer for AI agents: every tool call is approved or blocked before it runs, and blocked outright if the policy engine is unreachable; decisions record to Splunk and model turns score in Galileo, using Cisco AI Defense inspection and Agent Control policy.</li>
+<li>Deployed LiteLLM as the single gateway in front of local and hosted models, with per-application keys, usage limits and request logging, so all agent and RAG traffic passes one point that enforces policy and records usage.</li>
+<li>Built a lab of deliberately vulnerable MCP servers (tool poisoning, indirect prompt injection, rug pull, data exfiltration, privilege abuse) to test what security scanners catch versus what only runtime enforcement catches; findings published.</li>
+<li>Ran attack-and-defend demonstrations of agent compromise (skill injection, indirect prompt injection, data exfiltration) and documented native versus governed behaviour.</li>
+<li>Secured a 13-service private cloud as sole infrastructure engineer: SSO + 2FA in front of every service, internal-only service network, encrypted 3-country mesh, automated backups with alerting.</li>
+<li>Replaced managed SSH keys with identity-gated access (Tailscale) for a 5-engineer GPU workstation; demos published behind Google SSO with an email allowlist.</li>
+</ul>
+<p class="sub">Platform &amp; AI</p>
+<ul>
+<li>Built a production RAG system over Arabic-first policy documents (~95% Arabic) on Qdrant with locally served models, designed to answer only from retrieved sources and refuse rather than guess, with verification passes over answers.</li>
+<li>Built a Flask application integrated with an ERP API for ledger entries, receipt capture and multi-currency reconciliation, replacing a commercial SaaS.</li>
+<li>Compared LoRA and QLoRA fine-tuning and showed the memory-saving method cost 51% more time for a saving the hardware did not need; found a bug in NVIDIA's NeMo container that writes adapter files under key names the loader silently ignores.</li>
+</ul>
+
+<div class="role"><b>Cloud Engineer</b><span class="r">Jun 2023 – Sep 2024</span></div>
+<div class="co"><span>Mannai Microsoft Solutions</span><span>Doha, Qatar</span></div>
+<ul>
+<li>Built an Azure landing zone in Terraform for a government health client: hub-and-spoke VNets and NSG rules generated from a source spreadsheet, Azure Firewall, Bastion for admin access, Key Vault for secrets, and Log Analytics collecting from every spoke.</li>
+<li>Led the migration of 15+ .NET enterprise applications to Azure App Service and AKS, with production/staging/test environments and CI/CD via Azure DevOps and Terraform.</li>
+<li>Replaced manual multi-step releases with Terraform-driven CI/CD pipelines, so a deployment became a single pipeline run with the same result in every environment.</li>
+<li>Built a RAG pipeline for enterprise clients using Python, ChromaDB and LangChain, automating document ingestion, embedding and deployment.</li>
+</ul>
+
+<div class="role"><b>Tech Supervisor &amp; Professor's Assistant</b><span class="r">Sep 2021 – Jun 2023</span></div>
+<div class="co"><span>Global Studies Institute (USC / Arkansas State)</span><span>Doha, Qatar</span></div>
+<ul>
+<li>Managed accounts, access and security policies across Active Directory and Azure AD for 200+ students and faculty.</li>
+<li>Managed locally hosted Windows/Linux servers plus Azure cloud services.</li>
+<li>Cut repeat classroom and lab failures by monitoring for the underlying faults and fixing causes rather than resetting machines.</li>
+</ul>
+
+<div class="role"><b>Cloud DevOps Intern</b><span class="r">Apr 2022 – Jul 2022</span></div>
+<div class="co"><span>Snoonu Co.</span><span>Doha, Qatar</span></div>
+<ul>
+<li>Configured Jenkins CI/CD pipelines with automated QA via Cypress and built SQL-based service-health dashboards.</li>
+<li>Deployed multi-container applications on AKS using Helm across dev, staging and production.</li>
+<li>Introduced a branching and review convention that cut repeat merge conflicts, and mentored teammates on DevOps workflows.</li>
+</ul>
+
+<div class="role"><b>Sales &amp; Operations</b><span class="r">Jan 2020 – Sep 2021</span></div>
+<div class="co"><span>Alif Stores / Alamat Trading</span><span>Doha, Qatar</span></div>
+<ul>
+<li>Built a barcode-scanner-integrated inventory system in Microsoft PowerApps, cutting stock-count time by 53%.</li>
+</ul>
+
+<h2>Selected Projects</h2>
+<p style="color:#333">Open source · github.com/siddiqitaha</p>
+<ul class="proj">
+<li><b>MCP Attack Lab</b> — Five MCP servers, each broken on purpose in a different way: tool poisoning, indirect prompt injection, rug pull, data exfiltration, privilege abuse. Five of the ten weaknesses in the OWASP MCP Top 10. Run a scanner against them and you find out which ones a scan can catch and which only show up at runtime. Python, MCP SDK.</li>
+<li><b>Galileo-Governed OpenClaw</b> — An AI agent that can run real commands, with a check in front of every one. The call is approved or blocked before it runs, and blocked if the checker cannot be reached. Decisions go to Splunk, model turns go to Galileo. Starts with one docker compose up. Agent Control, Galileo, Splunk, Docker.</li>
+<li><b>Self-Hosted Private Cloud</b> — Several services behind one reverse proxy with a zero-trust access model: single sign-on and 2FA in front of all of them, nothing reachable unless explicitly allowed, services talking only on an internal network, and scheduled volume backups that alert on failure. Docker Compose, Caddy, Authelia, LLDAP.</li>
+<li><b>Azure Terraform Platform</b> — Terraform modules for an AKS platform: VNet, AKS, container registry, Key Vault, Log Analytics. One terraform apply builds all of it. Dev and prod share the same code but keep separate state and variables, and every pull request runs fmt, validate and plan before anything merges. Terraform, Azure, GitHub Actions.</li>
+<li><b>The AI Body</b> — A local AI agent built as five parts you can swap out, with one core that makes the decisions. If a part fails or is not trusted, the system stops instead of carrying on, so a new component can be tried without being trusted first. Python, Docker.</li>
+</ul>
+
+<h2>Education</h2>
+<div class="kv edu"><b>University of Aberdeen</b><span class="r">Doha, Qatar</span></div>
+<div class="kv"><span>BSc Business Management &amp; Information Systems</span><span class="r">Sep 2020 – Jun 2024</span></div>
+<ul><li>Campus Committee Chairman: led a 19-member committee, organized career fairs, co-authored student bylaws (Leadership Academy, 2021).</li></ul>
+<div class="kv edu"><b>Elev8 Future Digital Leaders — Microsoft Qatar</b><span class="r">Doha, Qatar</span></div>
+<div class="kv"><span>Cloud Solution Architecture Program</span><span class="r">2022</span></div>
+
+<h2>Certifications</h2>
+<ul>
+<li>Exam AZ-303: Microsoft Azure Architect Technologies · Microsoft (passed Feb 2021)</li>
+<li>KCNA: Kubernetes and Cloud Native Associate · Linux Foundation (Oct 2023, expires Oct 2026)</li>
+<li>AZ-900: Microsoft Azure Fundamentals · Microsoft (Aug 2020)</li>
+<li>Artificial Intelligence &amp; Machine Learning · Samsung Innovation Campus (2023–2024, capstone 1st place)</li>
+</ul>
+
+<h2>Leadership &amp; Volunteering</h2>
+<ul>
+<li>FIFA World Cup 2022 (Coca-Cola Fanzone), Staff Manager, Doha 2022 — led 25+ staff across multiple venues.</li>
+<li>Qatar Red Crescent Covid-19 Response, Emergency Response Coordinator, Doha 2020–2021 — supervised 15 volunteers serving 9,000 patients.</li>
+</ul>
+</body></html>

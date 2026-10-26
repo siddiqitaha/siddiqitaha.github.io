@@ -4,16 +4,16 @@ import pinned from './pinned.json'
 export const profile = {
   name: 'Taha Nasir Siddiqi',
   title: 'Cloud & Systems Engineer',
-  tagline: 'Secure, self-hosted cloud and AI systems.',
+  tagline: 'Secure cloud infrastructure and AI agent security.',
   blurb:
-    'Building and running secure cloud and Linux infrastructure, and the security layer that sits in front of AI agents.',
+    'Building and securing cloud and Linux infrastructure, and the governance layer that approves or blocks every AI agent tool call.',
   location: 'Doha, Qatar',
   citizenship: 'Canadian Citizen',
   openToWork: true,
   email: 'siddiqitaha1@gmail.com',
   github: 'https://github.com/siddiqitaha',
   linkedin: 'https://linkedin.com/in/siddiqitaha',
-  resumeUrl: '/resume.pdf?v=20260825', // bump the ?v= when the PDF changes so browsers refetch
+  resumeUrl: '/resume.pdf?v=20261026', // bump the ?v= when the PDF changes so browsers refetch
 }
 
 // Short cert labels for the hero badges.
@@ -22,9 +22,9 @@ export const certBadges = ['KCNA Kubernetes', 'AZ-900 Azure', 'Exam AZ-303']
 // About — narrative paragraphs + working principles (used by About page variants).
 export const bio = [
   'Cloud and systems work that started in information systems and a lot of hands-on operations, with a habit of owning the whole thing end to end, from the network and identity layer up to the model behind an app.',
+  'The last year has been AI infrastructure: a production RAG system over Arabic policy documents that refuses to answer rather than guess, and a security layer that approves or blocks an AI agent\'s tool calls before they run and records every decision. I also keep a lab of deliberately vulnerable MCP servers to test what security scanners actually catch.',
   'At Mannai, a Microsoft partner in Doha, that meant migrating 15+ .NET applications to Azure App Service and AKS, and building an Azure landing zone in Terraform for a government health client: hub-and-spoke networking, a central firewall, Bastion for admin access, and logging collected from every spoke.',
   'At ZIACO I run a 13-service private cloud on one Linux server as the only infrastructure engineer, and I set up the team\'s shared GPU workstation as a jump server so five engineers get their own environment without anyone managing SSH keys by hand.',
-  'The last year has been AI infrastructure: a production RAG system over Arabic policy documents that refuses to answer rather than guess, and a security layer that approves or blocks an AI agent\'s tool calls before they run and records every decision. I also keep a lab of deliberately vulnerable MCP servers to test what security scanners actually catch.',
   'Canadian citizen based in Doha, open to Cloud, Systems, Infrastructure, and Solutions roles in Canada (remote or relocation) and the Gulf.',
 ]
 
@@ -35,15 +35,13 @@ export const principles = [
 ]
 
 export const skills = [
-  { group: 'Cloud & Networking', items: ['Microsoft Azure (primary)', 'Azure landing zones', 'Hub-and-spoke VNets', 'NSGs', 'Azure Firewall', 'Bastion', 'Private Endpoints', 'Managed Identity', 'AWS'] },
-  { group: 'Infrastructure as Code', items: ['Terraform', 'ARM templates', 'Ansible'] },
-  { group: 'Containers & Orchestration', items: ['Docker', 'Docker Compose', 'Kubernetes (AKS)', 'Helm'] },
-  { group: 'CI/CD', items: ['Azure DevOps', 'GitHub Actions', 'Jenkins'] },
-  { group: 'Security & IAM', items: ['SSO / SAML', 'Microsoft Entra ID', 'Azure Key Vault', 'RBAC', 'Conditional Access', 'Authelia', 'LLDAP', 'UFW', 'Fail2ban'] },
-  { group: 'Linux & Self-Hosting', items: ['Linux', 'Caddy', 'Cloudflare', 'Tailscale', 'Automated backups'] },
+  { group: 'Security & Zero Trust', items: ['SSO / SAML', 'Microsoft Entra ID', 'Conditional Access', 'RBAC', 'Azure Key Vault', 'Azure Firewall', 'NSGs', 'Bastion', 'Private Endpoints', 'Authelia', 'LLDAP', 'Tailscale', 'UFW'] },
+  { group: 'AI Security', items: ['Agentic AI governance', 'MCP security', 'AI red-teaming', 'AI BOM', 'Cisco AI Defense', 'DefenseClaw', 'Galileo Agent Control', 'Splunk'] },
+  { group: 'Frameworks', items: ['OWASP LLM Top 10', 'OWASP MCP Top 10', 'MITRE ATLAS'] },
+  { group: 'AI Platform', items: ['LiteLLM gateway', 'vLLM', 'Ollama', 'Qdrant', 'ChromaDB', 'LangChain', 'LoRA / QLoRA'] },
+  { group: 'Cloud & Infrastructure', items: ['Microsoft Azure', 'Azure landing zones', 'Hub-and-spoke VNets', 'Terraform', 'ARM templates', 'Ansible', 'Linux', 'Caddy', 'Cloudflare'] },
+  { group: 'Containers & CI/CD', items: ['Docker', 'Docker Compose', 'Kubernetes (AKS)', 'Helm', 'Azure DevOps', 'GitHub Actions', 'Jenkins'] },
   { group: 'Observability', items: ['OpenTelemetry', 'Grafana', 'Prometheus', 'Loki', 'Splunk', 'Azure Monitor', 'Log Analytics'] },
-  { group: 'AI / RAG', items: ['RAG pipelines', 'Multilingual RAG', 'Vector search', 'Embeddings & rerankers', 'Qdrant', 'ChromaDB', 'LLM deployment (vLLM, Ollama)', 'LangChain', 'LoRA / QLoRA fine-tuning'] },
-  { group: 'AI Agent Security', items: ['Agentic AI security', 'OWASP MCP Top 10', 'Cisco AI Defense', 'DefenseClaw', 'Agent Control', 'Galileo', 'Prompt-injection defense', 'MCP'] },
   { group: 'Languages', items: ['Python (Flask)', 'PowerShell', 'Bash', 'HCL', 'SQL'] },
 ]
 
@@ -54,11 +52,14 @@ export const experience = [
     location: 'Remote',
     period: 'Nov 2024 – Present',
     points: [
-      'Built and run a 13-service containerized private cloud on a dedicated Linux server (ERP, custom Flask finance apps, video conferencing, SSO via Caddy + Authelia + LLDAP, automated backups with alerting) as the sole infrastructure engineer, with network segmentation, default-deny access control and UFW/Fail2ban across a 3-country encrypted mesh network.',
-      'Built a custom Flask app integrated with an ERP API for daily ledger entries, receipt capture, and multi-currency reconciliation, replacing commercial SaaS with a self-hosted alternative.',
-      'Set up a shared GPU workstation as a jump server for a 5-engineer team: SSH gated by Tailscale identity instead of managed key files, demos published via Cloudflare Tunnel with Google SSO and an email allowlist, per-user browser IDEs, and one admin CLI so onboarding is a single command.',
-      'Built a production RAG system over Arabic-first policy documents on Qdrant with locally served models, designed to answer only from retrieved sources and refuse rather than guess, with verification passes over answers.',
-      'Built the security layer for AI agents: every tool call is approved or blocked before it runs, and blocked outright if the checker is unreachable; decisions record to Splunk and model turns score in Galileo, using Cisco AI Defense inline inspection and Agent Control policy.',
+      'Built the governance layer for AI agents: every tool call is approved or blocked before it runs, and blocked outright if the policy engine is unreachable; decisions record to Splunk and model turns score in Galileo, using Cisco AI Defense inspection and Agent Control policy.',
+      'Deployed LiteLLM as the single gateway in front of local and hosted models, with per-application keys, usage limits and request logging, so all agent and RAG traffic passes one point that enforces policy and records usage.',
+      'Built a lab of deliberately vulnerable MCP servers (tool poisoning, indirect prompt injection, rug pull, data exfiltration, privilege abuse) to test what security scanners catch versus what only runtime enforcement catches; findings published.',
+      'Ran attack-and-defend demonstrations of agent compromise (skill injection, indirect prompt injection, data exfiltration) and documented native versus governed behaviour.',
+      'Secured a 13-service private cloud as sole infrastructure engineer: SSO + 2FA in front of every service, internal-only service network, encrypted 3-country mesh, automated backups with alerting.',
+      'Replaced managed SSH keys with identity-gated access (Tailscale) for a 5-engineer GPU workstation; demos published behind Google SSO with an email allowlist.',
+      'Built a production RAG system over Arabic-first policy documents (~95% Arabic) on Qdrant with locally served models, designed to answer only from retrieved sources and refuse rather than guess, with verification passes over answers.',
+      'Built a Flask application integrated with an ERP API for ledger entries, receipt capture and multi-currency reconciliation, replacing a commercial SaaS.',
       'Compared LoRA and QLoRA fine-tuning and showed the memory-saving method cost 51% more time for a saving the hardware did not need; found a bug in NVIDIA\'s NeMo container that writes adapter files under key names the loader silently ignores.',
     ],
   },
@@ -68,9 +69,9 @@ export const experience = [
     location: 'Doha, Qatar',
     period: 'Jun 2023 – Sep 2024',
     points: [
+      'Built an Azure landing zone in Terraform for a government health client: hub-and-spoke VNets and NSG rules generated from a source spreadsheet, Azure Firewall, Bastion for admin access, Key Vault for secrets, and Log Analytics collecting from every spoke.',
       'Led the migration of 15+ .NET enterprise applications to Azure App Service and AKS, with production/staging/test environments and CI/CD via Azure DevOps and Terraform.',
       'Replaced manual multi-step releases with Terraform-driven CI/CD pipelines, so a deployment became a single pipeline run with the same result in every environment.',
-      'Built an Azure landing zone in Terraform for a government health client: hub-and-spoke VNets and NSG rules generated from a source spreadsheet, Azure Firewall, Bastion for admin access, Key Vault for secrets, and Log Analytics collecting from every spoke.',
       'Built a RAG pipeline for enterprise clients using Python, ChromaDB, and LangChain, automating document ingestion, embedding, and deployment.',
     ],
   },
