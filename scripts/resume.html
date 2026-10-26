@@ -4,7 +4,7 @@
 <style>
   @page { size: Letter; margin: 0.5in 0.55in; }
   * { box-sizing: border-box; }
-  body { font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif; color: #111; font-size: 9.3pt; line-height: 1.28; margin: 0; }
+  body { font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif; color: #111; font-size: 10pt; line-height: 1.3; margin: 0; }
   h1 { font-size: 16pt; margin: 0; letter-spacing: -0.01em; }
   h1 span { font-weight: 400; color: #333; }
   .contact { margin: 3px 0 0; color: #333; font-size: 9pt; }
@@ -14,25 +14,26 @@
   li { margin: 0 0 2.5px; }
   .skills li { margin-bottom: 1.5px; }
   .role { display: flex; justify-content: space-between; align-items: baseline; margin-top: 7px; }
-  .role b { font-size: 10pt; }
+  .role b { font-size: 10.5pt; }
   .role .r { color: #333; font-size: 9pt; }
   .co { display: flex; justify-content: space-between; color: #333; font-size: 9pt; margin-bottom: 2px; }
   .sub { font-style: italic; color: #333; margin: 3px 0 1px; }
   .proj li { margin-bottom: 3px; }
   .edu { margin-top: 4px; }
   .kv { display: flex; justify-content: space-between; }
+  code { font-family: "IBM Plex Mono", Menlo, monospace; font-size: 9pt; }
 </style></head><body>
 
 <h1>TAHA NASIR SIDDIQI <span>| Cloud &amp; Systems Engineer · AI Security</span></h1>
 <p class="contact">Canadian Citizen | Doha, Qatar | +974-3310-5307 | siddiqitaha1@gmail.com | siddiqitaha.github.io | linkedin.com/in/siddiqitaha</p>
 
 <h2>Profile</h2>
-<p>Cloud &amp; Systems Engineer and Canadian citizen, building and securing cloud and Linux infrastructure since 2020: Azure landing zones, identity and access, zero-trust access to self-hosted services, and infrastructure as code. Current focus is AI security: a governance layer that approves or blocks every AI agent tool call, an LLM gateway in front of all models, and MCP security testing against the OWASP MCP Top 10. Previously built the Azure landing zone and Terraform-driven CI/CD that a Microsoft partner in Doha used to migrate enterprise applications to the cloud: hub-and-spoke networking, Azure Firewall, Bastion, Key Vault and central logging.</p>
+<p>Cloud &amp; Systems Engineer building and securing cloud and Linux infrastructure since 2020: Azure landing zones, identity and access, zero-trust access to self-hosted services, infrastructure as code. Current focus is AI security: governance for AI agents, an LLM gateway in front of all models, and MCP security testing. Based in Doha; open to roles in Canada and the Gulf.</p>
 
 <h2>Technical Skills</h2>
 <ul class="skills">
 <li><b>Security &amp; Zero Trust:</b> SSO/SAML, Microsoft Entra ID, Conditional Access, RBAC, Azure Key Vault, Azure Firewall, NSGs, Bastion, Private Endpoints, Authelia, LLDAP, Tailscale, UFW</li>
-<li><b>AI Security:</b> agentic AI governance, MCP security, AI red-teaming, AI BOM — Cisco AI Defense, DefenseClaw, Galileo Agent Control, Splunk</li>
+<li><b>AI Security:</b> agentic AI governance, MCP security, AI red-teaming, AI BOM — Cisco AI Defense, DefenseClaw, Galileo Agent Control</li>
 <li><b>Frameworks:</b> OWASP LLM Top 10, OWASP MCP Top 10, MITRE ATLAS</li>
 <li><b>AI Platform:</b> LiteLLM gateway, vLLM, Ollama, Qdrant, ChromaDB, LangChain, LoRA/QLoRA</li>
 <li><b>Cloud &amp; Infrastructure:</b> Microsoft Azure (landing zones, hub-and-spoke VNets), Terraform, ARM templates, Ansible, Linux, Caddy, Cloudflare</li>
@@ -47,27 +48,23 @@
 <div class="co"><span>ZIACO Industries Limited</span><span>Remote</span></div>
 <p class="sub">Security</p>
 <ul>
-<li>Built the governance layer for AI agents: every tool call is approved or blocked before it runs, and blocked outright if the policy engine is unreachable; decisions record to Splunk and model turns score in Galileo, using Cisco AI Defense inspection and Agent Control policy.</li>
-<li>Deployed LiteLLM as the single gateway in front of local and hosted models, with per-application keys, usage limits and request logging, so all agent and RAG traffic passes one point that enforces policy and records usage.</li>
-<li>Built a lab of deliberately vulnerable MCP servers (tool poisoning, indirect prompt injection, rug pull, data exfiltration, privilege abuse) to test what security scanners catch versus what only runtime enforcement catches; findings published.</li>
-<li>Ran attack-and-defend demonstrations of agent compromise (skill injection, indirect prompt injection, data exfiltration) and documented native versus governed behaviour.</li>
-<li>Secured a 13-service private cloud as sole infrastructure engineer: SSO + 2FA in front of every service, internal-only service network, encrypted 3-country mesh, automated backups with alerting.</li>
-<li>Replaced managed SSH keys with identity-gated access (Tailscale) for a 5-engineer GPU workstation; demos published behind Google SSO with an email allowlist.</li>
+<li>Built the governance layer for AI agents: every tool call approved or blocked before it runs, fail-closed if the policy engine is unreachable, decisions logged to Splunk and model turns scored in Galileo (Cisco AI Defense, Agent Control). Validated it with attack-and-defend runs: skill injection, indirect prompt injection, exfiltration.</li>
+<li>Deployed LiteLLM as the single gateway for local and hosted models, with per-application keys, usage limits and request logging.</li>
+<li>Built a lab of deliberately vulnerable MCP servers (five OWASP MCP Top 10 weaknesses) to show what scanners catch versus what only runtime enforcement catches.</li>
+<li>Sole infrastructure engineer for a 13-service private cloud: SSO + 2FA on every service, internal-only network, identity-gated SSH via Tailscale, automated backups with alerting.</li>
 </ul>
 <p class="sub">Platform &amp; AI</p>
 <ul>
-<li>Built a production RAG system over Arabic-first policy documents (~95% Arabic) on Qdrant with locally served models, designed to answer only from retrieved sources and refuse rather than guess, with verification passes over answers.</li>
-<li>Built a Flask application integrated with an ERP API for ledger entries, receipt capture and multi-currency reconciliation, replacing a commercial SaaS.</li>
-<li>Compared LoRA and QLoRA fine-tuning and showed the memory-saving method cost 51% more time for a saving the hardware did not need; found a bug in NVIDIA's NeMo container that writes adapter files under key names the loader silently ignores.</li>
+<li>Built a production RAG system over Arabic-first policy documents (~95% Arabic) on Qdrant, designed to answer only from retrieved sources and refuse rather than guess.</li>
+<li>Compared LoRA and QLoRA fine-tuning (the memory-saving method cost 51% more time); found a NeMo container bug that silently drops adapter weights.</li>
 </ul>
 
 <div class="role"><b>Cloud Engineer</b><span class="r">Jun 2023 – Sep 2024</span></div>
 <div class="co"><span>Mannai Microsoft Solutions</span><span>Doha, Qatar</span></div>
 <ul>
-<li>Built an Azure landing zone in Terraform for a government health client: hub-and-spoke VNets and NSG rules generated from a source spreadsheet, Azure Firewall, Bastion for admin access, Key Vault for secrets, and Log Analytics collecting from every spoke.</li>
-<li>Led the migration of 15+ .NET enterprise applications to Azure App Service and AKS, with production/staging/test environments and CI/CD via Azure DevOps and Terraform.</li>
-<li>Replaced manual multi-step releases with Terraform-driven CI/CD pipelines, so a deployment became a single pipeline run with the same result in every environment.</li>
-<li>Built a RAG pipeline for enterprise clients using Python, ChromaDB and LangChain, automating document ingestion, embedding and deployment.</li>
+<li>Built an Azure landing zone in Terraform for a government health client: hub-and-spoke VNets, NSG rules generated from a source spreadsheet, Azure Firewall, Bastion, Key Vault, central Log Analytics.</li>
+<li>Migrated 15+ .NET applications to App Service and AKS with Terraform-driven Azure DevOps pipelines, so each release became one pipeline run with identical results across environments.</li>
+<li>Built a RAG pipeline for enterprise clients (Python, ChromaDB, LangChain).</li>
 </ul>
 
 <div class="role"><b>Tech Supervisor &amp; Professor's Assistant</b><span class="r">Sep 2021 – Jun 2023</span></div>
@@ -95,11 +92,11 @@
 <h2>Selected Projects</h2>
 <p style="color:#333">Open source · github.com/siddiqitaha</p>
 <ul class="proj">
-<li><b>MCP Attack Lab</b> — Five MCP servers, each broken on purpose in a different way: tool poisoning, indirect prompt injection, rug pull, data exfiltration, privilege abuse. Five of the ten weaknesses in the OWASP MCP Top 10. Run a scanner against them and you find out which ones a scan can catch and which only show up at runtime. Python, MCP SDK.</li>
-<li><b>Galileo-Governed OpenClaw</b> — An AI agent that can run real commands, with a check in front of every one. The call is approved or blocked before it runs, and blocked if the checker cannot be reached. Decisions go to Splunk, model turns go to Galileo. Starts with one docker compose up. Agent Control, Galileo, Splunk, Docker.</li>
-<li><b>Self-Hosted Private Cloud</b> — Several services behind one reverse proxy with a zero-trust access model: single sign-on and 2FA in front of all of them, nothing reachable unless explicitly allowed, services talking only on an internal network, and scheduled volume backups that alert on failure. Docker Compose, Caddy, Authelia, LLDAP.</li>
-<li><b>Azure Terraform Platform</b> — Terraform modules for an AKS platform: VNet, AKS, container registry, Key Vault, Log Analytics. One terraform apply builds all of it. Dev and prod share the same code but keep separate state and variables, and every pull request runs fmt, validate and plan before anything merges. Terraform, Azure, GitHub Actions.</li>
-<li><b>The AI Body</b> — A local AI agent built as five parts you can swap out, with one core that makes the decisions. If a part fails or is not trusted, the system stops instead of carrying on, so a new component can be tried without being trusted first. Python, Docker.</li>
+<li><b>MCP Attack Lab</b> — five intentionally vulnerable MCP servers for testing scanners and runtime guardrails. Python, MCP SDK.</li>
+<li><b>Galileo-Governed OpenClaw</b> — an agent with a policy check in front of every command; one <code>docker compose up</code>. Agent Control, Galileo, Splunk.</li>
+<li><b>Self-Hosted Private Cloud</b> — SSO + 2FA, default-deny, internal network, backups. Docker Compose, Caddy, Authelia, LLDAP.</li>
+<li><b>Azure Terraform Platform</b> — AKS platform from one <code>terraform apply</code>, with fmt/validate/plan on every PR. Terraform, Azure, GitHub Actions.</li>
+<li><b>The AI Body</b> — a swappable-parts local agent that stops when a part is untrusted. Python, Docker.</li>
 </ul>
 
 <h2>Education</h2>

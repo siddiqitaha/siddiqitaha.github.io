@@ -6,14 +6,14 @@ export const profile = {
   title: 'Cloud & Systems Engineer',
   tagline: 'Secure cloud infrastructure and AI agent security.',
   blurb:
-    'Building and securing cloud and Linux infrastructure, and the governance layer that approves or blocks every AI agent tool call.',
+    'Building and securing cloud and Linux infrastructure, and the governance layer in front of AI agents.',
   location: 'Doha, Qatar',
   citizenship: 'Canadian Citizen',
   openToWork: true,
   email: 'siddiqitaha1@gmail.com',
   github: 'https://github.com/siddiqitaha',
   linkedin: 'https://linkedin.com/in/siddiqitaha',
-  resumeUrl: '/resume.pdf?v=20261026', // bump the ?v= when the PDF changes so browsers refetch
+  resumeUrl: '/resume.pdf?v=20261027', // bump the ?v= when the PDF changes so browsers refetch
 }
 
 // Short cert labels for the hero badges.
@@ -36,7 +36,7 @@ export const principles = [
 
 export const skills = [
   { group: 'Security & Zero Trust', items: ['SSO / SAML', 'Microsoft Entra ID', 'Conditional Access', 'RBAC', 'Azure Key Vault', 'Azure Firewall', 'NSGs', 'Bastion', 'Private Endpoints', 'Authelia', 'LLDAP', 'Tailscale', 'UFW'] },
-  { group: 'AI Security', items: ['Agentic AI governance', 'MCP security', 'AI red-teaming', 'AI BOM', 'Cisco AI Defense', 'DefenseClaw', 'Galileo Agent Control', 'Splunk'] },
+  { group: 'AI Security', items: ['Agentic AI governance', 'MCP security', 'AI red-teaming', 'AI BOM', 'Cisco AI Defense', 'DefenseClaw', 'Galileo Agent Control'] },
   { group: 'Frameworks', items: ['OWASP LLM Top 10', 'OWASP MCP Top 10', 'MITRE ATLAS'] },
   { group: 'AI Platform', items: ['LiteLLM gateway', 'vLLM', 'Ollama', 'Qdrant', 'ChromaDB', 'LangChain', 'LoRA / QLoRA'] },
   { group: 'Cloud & Infrastructure', items: ['Microsoft Azure', 'Azure landing zones', 'Hub-and-spoke VNets', 'Terraform', 'ARM templates', 'Ansible', 'Linux', 'Caddy', 'Cloudflare'] },
@@ -52,15 +52,12 @@ export const experience = [
     location: 'Remote',
     period: 'Nov 2024 – Present',
     points: [
-      'Built the governance layer for AI agents: every tool call is approved or blocked before it runs, and blocked outright if the policy engine is unreachable; decisions record to Splunk and model turns score in Galileo, using Cisco AI Defense inspection and Agent Control policy.',
-      'Deployed LiteLLM as the single gateway in front of local and hosted models, with per-application keys, usage limits and request logging, so all agent and RAG traffic passes one point that enforces policy and records usage.',
-      'Built a lab of deliberately vulnerable MCP servers (tool poisoning, indirect prompt injection, rug pull, data exfiltration, privilege abuse) to test what security scanners catch versus what only runtime enforcement catches; findings published.',
-      'Ran attack-and-defend demonstrations of agent compromise (skill injection, indirect prompt injection, data exfiltration) and documented native versus governed behaviour.',
-      'Secured a 13-service private cloud as sole infrastructure engineer: SSO + 2FA in front of every service, internal-only service network, encrypted 3-country mesh, automated backups with alerting.',
-      'Replaced managed SSH keys with identity-gated access (Tailscale) for a 5-engineer GPU workstation; demos published behind Google SSO with an email allowlist.',
-      'Built a production RAG system over Arabic-first policy documents (~95% Arabic) on Qdrant with locally served models, designed to answer only from retrieved sources and refuse rather than guess, with verification passes over answers.',
-      'Built a Flask application integrated with an ERP API for ledger entries, receipt capture and multi-currency reconciliation, replacing a commercial SaaS.',
-      'Compared LoRA and QLoRA fine-tuning and showed the memory-saving method cost 51% more time for a saving the hardware did not need; found a bug in NVIDIA\'s NeMo container that writes adapter files under key names the loader silently ignores.',
+      'Built the governance layer for AI agents: every tool call approved or blocked before it runs, fail-closed if the policy engine is unreachable, decisions logged to Splunk and model turns scored in Galileo (Cisco AI Defense, Agent Control). Validated it with attack-and-defend runs: skill injection, indirect prompt injection, exfiltration.',
+      'Deployed LiteLLM as the single gateway for local and hosted models, with per-application keys, usage limits and request logging.',
+      'Built a lab of deliberately vulnerable MCP servers (five OWASP MCP Top 10 weaknesses) to show what scanners catch versus what only runtime enforcement catches.',
+      'Sole infrastructure engineer for a 13-service private cloud: SSO + 2FA on every service, internal-only network, identity-gated SSH via Tailscale, automated backups with alerting.',
+      'Built a production RAG system over Arabic-first policy documents (~95% Arabic) on Qdrant, designed to answer only from retrieved sources and refuse rather than guess.',
+      'Compared LoRA and QLoRA fine-tuning (the memory-saving method cost 51% more time); found a NeMo container bug that silently drops adapter weights.',
     ],
   },
   {
@@ -69,10 +66,9 @@ export const experience = [
     location: 'Doha, Qatar',
     period: 'Jun 2023 – Sep 2024',
     points: [
-      'Built an Azure landing zone in Terraform for a government health client: hub-and-spoke VNets and NSG rules generated from a source spreadsheet, Azure Firewall, Bastion for admin access, Key Vault for secrets, and Log Analytics collecting from every spoke.',
-      'Led the migration of 15+ .NET enterprise applications to Azure App Service and AKS, with production/staging/test environments and CI/CD via Azure DevOps and Terraform.',
-      'Replaced manual multi-step releases with Terraform-driven CI/CD pipelines, so a deployment became a single pipeline run with the same result in every environment.',
-      'Built a RAG pipeline for enterprise clients using Python, ChromaDB, and LangChain, automating document ingestion, embedding, and deployment.',
+      'Built an Azure landing zone in Terraform for a government health client: hub-and-spoke VNets, NSG rules generated from a source spreadsheet, Azure Firewall, Bastion, Key Vault, central Log Analytics.',
+      'Migrated 15+ .NET applications to App Service and AKS with Terraform-driven Azure DevOps pipelines, so each release became one pipeline run with identical results across environments.',
+      'Built a RAG pipeline for enterprise clients (Python, ChromaDB, LangChain).',
     ],
   },
   {
