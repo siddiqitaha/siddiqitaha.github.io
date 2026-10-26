@@ -39,8 +39,7 @@ export function HeroSplit({ profile, certBadges }) {
           I build secure, self-hosted<br /><span className="text-accent">cloud &amp; AI systems.</span>
         </h1>
         <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
-          Cloud &amp; Systems Engineer with 5 years on Azure, working in infrastructure as code, Kubernetes,
-          RAG pipelines, and the security layer in front of AI agents. Based in {profile.location}.
+          {profile.intro} Based in {profile.location}.
         </p>
         <div className="mt-6"><Badges certBadges={certBadges} /></div>
         <div className="mt-7 flex flex-wrap items-center gap-5">
@@ -83,7 +82,7 @@ export function HeroMinimal({ profile, certBadges }) {
         Secure, self-hosted <span className="text-accent">cloud &amp; AI systems.</span>
       </h1>
       <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink-soft">
-        5 years on Azure: infrastructure as code, Kubernetes, RAG pipelines, and AI agent security.
+        {profile.intro}
       </p>
       <div className="mt-6"><Badges certBadges={certBadges} /></div>
       <div className="mt-7 flex flex-wrap items-center gap-5">

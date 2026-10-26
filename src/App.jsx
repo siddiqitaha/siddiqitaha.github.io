@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, lazy, Suspense } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import Nav from './components/Nav'
@@ -8,10 +8,13 @@ import About from './pages/About'
 import Experience from './pages/Experience'
 import Projects from './pages/Projects'
 import Certifications from './pages/Certifications'
-import Writing from './pages/Writing'
-import Article from './pages/Article'
-import Lab from './pages/Lab'
-import CapLab from './pages/CapLab'
+
+// Lazy-loaded: the markdown + syntax-highlighting stack is only needed on the Writing pages.
+const Writing = lazy(() => import('./pages/Writing'))
+const Article = lazy(() => import('./pages/Article'))
+// Internal layout playgrounds — dev builds only.
+const Lab = import.meta.env.DEV ? lazy(() => import('./pages/Lab')) : null
+const CapLab = import.meta.env.DEV ? lazy(() => import('./pages/CapLab')) : null
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -40,6 +43,7 @@ export default function App() {
       <ScrollToTop />
       <div className="flex-1">
         <AnimatePresence mode="wait">
+          <Suspense fallback={null}>
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Page><Home /></Page>} />
             <Route path="/about" element={<Page><About /></Page>} />
@@ -48,9 +52,10 @@ export default function App() {
             <Route path="/certifications" element={<Page><Certifications /></Page>} />
             <Route path="/writing" element={<Page><Writing /></Page>} />
             <Route path="/writing/:slug" element={<Page><Article /></Page>} />
-            <Route path="/lab" element={<Page><Lab /></Page>} />
-            <Route path="/caplab" element={<Page><CapLab /></Page>} />
+            {Lab && <Route path="/lab" element={<Page><Lab /></Page>} />}
+            {CapLab && <Route path="/caplab" element={<Page><CapLab /></Page>} />}
           </Routes>
+          </Suspense>
         </AnimatePresence>
       </div>
       <Footer />

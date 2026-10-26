@@ -2,6 +2,13 @@ import { useParams, Link } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
+import python from 'highlight.js/lib/languages/python'
+import bash from 'highlight.js/lib/languages/bash'
+import yaml from 'highlight.js/lib/languages/yaml'
+import json from 'highlight.js/lib/languages/json'
+import javascript from 'highlight.js/lib/languages/javascript'
+import dockerfile from 'highlight.js/lib/languages/dockerfile'
+const languages = { python, bash, sh: bash, shell: bash, yaml, yml: yaml, json, javascript, js: javascript, dockerfile }
 import { Section, Reveal } from '../components/ui'
 import { getPost } from '../data/writing'
 import 'highlight.js/styles/github-dark.css'
@@ -46,7 +53,7 @@ export default function Article() {
       </Reveal>
 
       <article className="prose prose-slate mt-10 max-w-[42rem] prose-lg dark:prose-invert prose-headings:font-head prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-pre:rounded-lg prose-pre:border prose-pre:border-line prose-pre:bg-[#0d1117] prose-img:rounded-lg">
-        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
+        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[[rehypeHighlight, { languages, ignoreMissing: true }]]}>
           {post.content}
         </ReactMarkdown>
       </article>

@@ -15,15 +15,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const template = 'file://' + resolve(__dirname, 'og-template.html')
 const outDir = resolve(__dirname, '../public/og-images')
 
-// Mirror the name overrides used in src/data/content.js.
-const nameOverrides = {
-  'local-rag-assistant': 'Local RAG Document Assistant',
-  'azure-terraform-demo': 'Azure Terraform Platform',
-  'self-hosted-private-cloud': 'Self-Hosted Private Cloud',
-  'runbookforge': 'RunbookForge',
-  'hermes-knowledge-brain': 'Hermes Knowledge Brain',
-  'rag_llama3': 'Local RAG (Llama 3)',
-}
+import { nameOverrides } from '../src/data/nameOverrides.js'
 const titleize = (s) => s.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 const clip = (s, n) => (s && s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s || '')
 

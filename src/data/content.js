@@ -1,5 +1,6 @@
 // Single source of truth for site content. Edit here, the whole site updates.
 import pinned from './pinned.json'
+import { nameOverrides } from './nameOverrides.js'
 
 export const profile = {
   name: 'Taha Nasir Siddiqi',
@@ -7,6 +8,9 @@ export const profile = {
   tagline: 'Secure cloud infrastructure and AI agent security.',
   blurb:
     'Building and securing cloud and Linux infrastructure, and the governance layer in front of AI agents.',
+  // Hero paragraph (Home). Keep in sync with the résumé profile.
+  intro:
+    'On Azure since 2020: landing zones, identity and access, infrastructure as code, Kubernetes. Current focus is AI security: governance for AI agents, an LLM gateway in front of all models, and MCP security testing.',
   location: 'Doha, Qatar',
   citizenship: 'Canadian Citizen',
   openToWork: true,
@@ -189,17 +193,6 @@ const curatedProjects = [
 // Whatever you pin on github.com/siddiqitaha drives the site's projects (kept in
 // sync by .github/workflows/deploy.yml, which runs scripts/fetch-pinned.mjs).
 // Falls back to the curated list above when nothing is pinned yet.
-const nameOverrides = {
-  'local-rag-assistant': 'Local RAG Document Assistant',
-  'azure-terraform-demo': 'Azure Terraform Platform',
-  'self-hosted-private-cloud': 'Self-Hosted Private Cloud',
-  'runbookforge': 'RunbookForge',
-  'hermes-knowledge-brain': 'Hermes — Knowledge Brain',
-  'rag_llama3': 'Local RAG (Llama 3)',
-  'AI_Rag_Llama2': 'AI RAG (Llama 2)',
-  'csv_rag': 'CSV RAG',
-  'currenttime-flask-api': 'Current-Time Flask API',
-}
 const titleize = (s) => s.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 const fromPinned = (pinned || []).map((r) => ({
   slug: r.name,

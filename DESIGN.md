@@ -1,57 +1,70 @@
 # Design System — Taha Siddiqi Portfolio
 
-Theme: **The Architect's Spec Sheet.** The site is laid out like a beautifully typeset technical
-document — ruthless information design, because that's how an architect thinks.
+Theme: **quiet technical.** A near-monochrome, document-like layout with one accent, soft
+rounded surfaces, and a mono label system. Light by default; dark mode is a visitor choice
+(`localStorage.theme = 'dark'`), applied before first paint from `index.html`.
 
 ## Principles
-1. **Restraint over decoration.** Near-monochrome, hairline rules, generous whitespace. The content
-   and the grid do the work — no gradients, glass, or emoji.
-2. **One accent, used sparingly.** A single IBM-blue accent (`#0f62fe`) appears only on interactive
-   elements (links, hover arrows) and the "Status" value. Nowhere else.
-3. **Spec-sheet signatures.** Mono uppercase labels, numbered sections (`01 / Profile`), key/value
-   spec blocks, and work shown as a precise indexed table.
-4. **Scannable structure.** Everything aligns to a 12-column grid; a recruiter can skim it in seconds.
-5. **Motion is a whisper.** Fade/translate on mount only; respects `prefers-reduced-motion`.
-6. **Production-ready.** Responsive at 3 breakpoints, Lighthouse ≥ 95, axe-clean, SEO/OG meta.
+1. **Content first.** Everything is data-driven from `src/data/content.js` and the Markdown
+   posts in `src/content/writing/`. Layouts are reusable patterns in `src/patterns/`.
+2. **One accent.** IBM blue in light mode, cyan in dark mode, used for links, hover states,
+   active nav, the "Open to roles" pill, and small accents on cards. Never under body text.
+3. **Soft, not flat.** Cards use `rounded-lg`/`rounded-xl`, hairline borders, and a subtle
+   lift + shadow on hover. Project cards carry a faint radial accent glow and a gradient icon
+   tile (`#7c3aed → #0ea5e9`, matching the favicon).
+4. **Mono labels.** Section headers, meta, and row labels use the `.lbl` class: IBM Plex Mono,
+   11px, uppercase, 0.12em tracking, `ink.faint`.
+5. **Motion is a whisper.** `Reveal` fades/translates on mount; page transitions are a 250ms
+   fade. `prefers-reduced-motion` disables all of it.
+6. **Production-ready.** Responsive at 390 / 768 / 1280, keyboard-navigable, visible focus
+   rings, SEO/OG meta, code-split so the home page does not load the markdown stack.
 
-## Color tokens
-| Token | Value | Use |
-| --- | --- | --- |
-| `paper` | `#ffffff` | background |
-| `ink` | `#0a0a0a` | headings, primary text, primary button |
-| `ink.soft` | `#525252` | body text |
-| `ink.faint` | `#a3a3a3` | mono labels, meta, row numbers |
-| `line` | `#e5e5e5` | hairline dividers & borders |
-| `accent` | `#0f62fe` | links, hover arrows, "Status" only |
-| `accent.soft` | `#eff4ff` | rare accent background |
+## Color tokens (`src/index.css`, R G B triples for Tailwind alpha)
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `paper` | `#ffffff` | `#0b0f17` | page background |
+| `surface` | `#ffffff` | `#121826` | raised surfaces |
+| `muted` | `#f7f8fa` | `#0f1521` | chips, subtle washes |
+| `line` | `#e5e5e5` | `#1e293b` | borders, dividers |
+| `ink` | `#0a0a0a` | `#e2e8f0` | headings, primary text |
+| `ink.soft` | `#525252` | `#94a3b8` | body text |
+| `ink.faint` | `#6b7280` | `#748399` | labels, meta |
+| `accent` | `#0f62fe` | `#38bdf8` | links, hover, active, pill |
 
-Swap the whole accent in one place: `theme.colors.accent` in `tailwind.config.js`.
+Dark mode adds a 24px dot grid behind the page. Change the accent in one place: `--accent`.
 
 ## Typography
-- **Everything:** IBM Plex Sans (400–700). Headings 600, tight tracking.
-- **Labels & data:** IBM Plex Mono (`.lbl` = 11px, uppercase, tracking 0.12em, `ink.faint`).
-- **Scale:** hero 48–60px · h1 36–48px · h2/section 16–20px · body 16–18px · label 11px.
+- **Text:** IBM Plex Sans 400–700 (Google Fonts). Headings 600, tight tracking.
+- **Labels & code:** IBM Plex Mono 400–500.
+- **Scale:** hero 30–36px · page h1 36–48px · card title 18px · body 16–18px · label 11px.
+- **Articles:** `@tailwindcss/typography` (`prose-lg`, 42rem measure), `github-dark` code theme.
 
 ## Components (`src/components/ui.jsx`)
-- **`Section`** — max-w 64rem, px-6; `muted` adds a subtle grey wash.
-- **`SectionHead`** — `NN / TITLE` over a strong `border-ink` underline.
-- **`Button`** — `primary` = sharp ink block; `ghost` = underlined text link.
-- **`SpecRow`** — key (mono label) / value row for spec blocks; `accent` highlights the value.
-- **`Badge`** — mono tech chip on `neutral-100`.
-- **`Reveal`** — mount fade/translate (content always ends visible).
-- **Indexed list** — `grid-cols-12` rows with a mono `001` number, divided by hairlines.
+- **`Section`** — `max-w-content` (72rem), `px-6`; `muted` adds a grey wash.
+- **`SectionHead`** — mono label title over an `ink` underline, optional right-side action.
+- **`Button`** — `primary` (ink block), `outline` (hairline, rounded), `ghost` (underlined text); `size="sm"`.
+- **`Badge`** — mono chip on `muted`.
+- **`SpecRow`** — key/value row for spec blocks.
+- **`Reveal`** — mount animation wrapper.
 
-## Layout patterns
-- **Hero:** 8/4 split — headline + intro on the left, a mono spec block (Location/Focus/Status…)
-  bordered on the left on the right.
-- **Work:** indexed table (number · name · tagline · stack · `→`).
-- **Sections:** numbered, hairline-separated; sharp corners throughout (no rounded cards).
+## Layout
+- **Home:** 8/4 grid. Left: hero (headline, intro, cert pills, buttons) then "Selected Work"
+  as OG-style cards. Right rail: photo over the Capabilities list, separated by a hairline.
+- **Pages:** label → h1 → optional lead → content. No section numbers.
+- **Nav:** sticky, blurred `paper/85`, name + "Open to roles" pill + role subtitle, links at
+  `lg`, contact icons and theme toggle.
+
+## Patterns (`src/patterns/`, see PATTERNS.md)
+Each section has several interchangeable layouts registered in a `*_VARIANTS` array. The
+`/lab` and `/caplab` routes render them all in the live theme; they are **dev-only** and are
+not included in production builds.
 
 ## Accessibility
-- Body contrast ≥ 4.5:1 (accent never sits under paragraph text).
-- Visible focus ring (`ring-2 ring-accent`). Keyboard-navigable; alt text on images.
-- Honor `prefers-reduced-motion`.
+- Body contrast ≥ 4.5:1 in both themes. Focus ring `ring-2 ring-accent ring-offset-paper`.
+- Alt text on images; `aria-label` on icon buttons; `aria-expanded` on toggles.
+- Honors `prefers-reduced-motion`.
 
-## Review loop
-Build → `design-review` agent renders at 1280 / 768 / 390 px, screenshots, and critiques against
-this doc → fix → repeat.
+## Assets
+- `npm run og` — regenerates social cards into `public/og-images/` and `public/og.png`.
+- `npm run resume` — renders `scripts/resume.html` to `public/resume.pdf`.
+  Both need `npx playwright install chromium` once.

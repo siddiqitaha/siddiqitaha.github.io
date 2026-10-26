@@ -4,5 +4,4 @@ dist
 *.local
 .vite
 .playwright-mcp/
-*.local
 docs/
