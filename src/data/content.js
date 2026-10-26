@@ -10,7 +10,7 @@ export const profile = {
     'Building and securing cloud and Linux infrastructure, and the governance layer in front of AI agents.',
   // Hero paragraph (Home). Keep in sync with the résumé profile.
   intro:
-    'On Azure since 2020: landing zones, identity and access, infrastructure as code, Kubernetes. Current focus is AI security: governance for AI agents, an LLM gateway in front of all models, and MCP security testing.',
+    '5+ years on Azure: landing zones, identity and access, infrastructure as code, Kubernetes. Current focus is AI security: governance for AI agents, an LLM gateway in front of all models, and MCP security testing.',
   location: 'Doha, Qatar',
   citizenship: 'Canadian Citizen',
   openToWork: true,
@@ -56,7 +56,7 @@ export const experience = [
     location: 'Remote',
     period: 'Nov 2024 – Present',
     points: [
-      'Built the governance layer for AI agents: every tool call approved or blocked before it runs, fail-closed if the policy engine is unreachable, decisions logged to Splunk and model turns scored in Galileo (Cisco AI Defense, Agent Control). Validated it with attack-and-defend runs: skill injection, indirect prompt injection, exfiltration.',
+      'Built the AI agent governance layer: every tool call approved or blocked before it runs, fail-closed if the policy engine is down; decisions to Splunk, model turns scored in Galileo (Cisco AI Defense, Agent Control). Tested against skill injection, indirect prompt injection and exfiltration.',
       'Deployed LiteLLM as the single gateway for local and hosted models, with per-application keys, usage limits and request logging.',
       'Built a lab of deliberately vulnerable MCP servers (five OWASP MCP Top 10 weaknesses) to show what scanners catch versus what only runtime enforcement catches.',
       'Sole infrastructure engineer for a 13-service private cloud: SSO + 2FA on every service, internal-only network, identity-gated SSH via Tailscale, automated backups with alerting.',
