@@ -4,7 +4,7 @@ import { nameOverrides } from './nameOverrides.js'
 
 export const profile = {
   name: 'Taha Nasir Siddiqi',
-  title: 'Cloud & Systems Engineer · AI Security',
+  title: 'Solutions Engineer · AI Security',
   tagline: 'Secure cloud infrastructure and AI agent security.',
   blurb:
     'Building and securing cloud and Linux infrastructure, and the governance layer in front of AI agents.',
@@ -17,7 +17,7 @@ export const profile = {
   email: 'siddiqitaha1@gmail.com',
   github: 'https://github.com/siddiqitaha',
   linkedin: 'https://linkedin.com/in/siddiqitaha',
-  resumeUrl: '/resume.pdf?v=20261027', // bump the ?v= when the PDF changes so browsers refetch
+  resumeUrl: '/resume.pdf?v=20261127', // bump the ?v= when the PDF changes so browsers refetch
 }
 
 // Short cert labels for the hero badges.
@@ -51,11 +51,13 @@ export const skills = [
 
 export const experience = [
   {
-    role: 'Cloud & Infrastructure Engineer',
+    role: 'Solutions Engineer',
     company: 'ZIACO Industries Limited',
     location: 'Remote',
-    period: 'Nov 2024 – Present',
+    period: 'Nov 2024 - Present',
     points: [
+      'Prepared customer design sessions and high-level technical proposals for GPU AI factories (1,000+ GPU scale): requirements, network and power sizing, reference-architecture alignment, BoQ.',
+      'Built a three-layer lab on securing AI agents (sandbox boundary, egress control, content verdicts enforced before the tool call), with demo videos and a technical write-up.',
       'Built the AI agent governance layer: every tool call approved or blocked before it runs, fail-closed if the policy engine is down; decisions to Splunk, model turns scored in Galileo (Cisco AI Defense, Agent Control). Tested against skill injection, indirect prompt injection and exfiltration.',
       'Deployed LiteLLM as the single gateway for local and hosted models, with per-application keys, usage limits and request logging.',
       'Built a lab of deliberately vulnerable MCP servers (five OWASP MCP Top 10 weaknesses) to show what scanners catch versus what only runtime enforcement catches.',
@@ -68,7 +70,7 @@ export const experience = [
     role: 'Cloud Engineer',
     company: 'Mannai Microsoft Solutions',
     location: 'Doha, Qatar',
-    period: 'Jun 2023 – Sep 2024',
+    period: 'Jun 2023 - Sep 2024',
     points: [
       'Built an Azure landing zone in Terraform for a government health client: hub-and-spoke VNets, NSG rules generated from a source spreadsheet, Azure Firewall, Bastion, Key Vault, central Log Analytics.',
       'Migrated 15+ .NET applications to App Service and AKS with Terraform-driven Azure DevOps pipelines, so each release became one pipeline run with identical results across environments.',
@@ -79,7 +81,7 @@ export const experience = [
     role: "Tech Supervisor & Professor's Assistant",
     company: 'Global Studies Institute (USC / Arkansas State)',
     location: 'Doha, Qatar',
-    period: 'Sep 2021 – Jun 2023',
+    period: 'Sep 2021 - Jun 2023',
     points: [
       'Managed accounts, access, and security policies across Active Directory and Azure AD for 200+ students and faculty.',
       'Cut repeat classroom and lab failures by monitoring for the underlying faults and fixing causes rather than resetting machines.',
@@ -90,7 +92,7 @@ export const experience = [
     role: 'Cloud DevOps Intern',
     company: 'Snoonu',
     location: 'Doha, Qatar',
-    period: 'Apr 2022 – Jul 2022',
+    period: 'Apr 2022 - Jul 2022',
     points: [
       'Configured Jenkins CI/CD pipelines with automated QA via Cypress and built SQL-based service-health dashboards.',
       'Deployed multi-container apps on AKS using Helm across dev/staging/production.',
@@ -137,7 +139,7 @@ const curatedProjects = [
   },
   {
     slug: 'hermes-knowledge-brain',
-    name: 'Hermes — Knowledge Brain',
+    name: 'Hermes: Knowledge Brain',
     icon: 'BrainCircuit',
     tagline: 'A model-agnostic memory substrate for AI agents.',
     highlight: 'Persistent agent memory',
@@ -294,11 +296,11 @@ export const education = [
   {
     school: 'University of Aberdeen',
     detail: 'BSc Business Management & Information Systems',
-    period: 'Sep 2020 – Jun 2024',
+    period: 'Sep 2020 - Jun 2024',
     note: 'Campus Committee Chairman: led a 19-member committee, organized career fairs, co-authored student bylaws.',
   },
   {
-    school: 'Elev8 Future Digital Leaders — Microsoft Qatar',
+    school: 'Elev8 Future Digital Leaders, Microsoft Qatar',
     detail: 'Cloud Solution Architecture Program',
     period: '2022',
     note: '',

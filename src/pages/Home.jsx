@@ -19,7 +19,7 @@ export default function Home() {
             {/* Profile */}
             <div>
               <h1 className="font-head text-3xl font-semibold leading-[1.12] tracking-tight md:text-4xl">
-                Cloud &amp; Systems Engineer building<br />
+                Solutions Engineer building<br />
                 <span className="text-accent">secure infrastructure and AI systems.</span>
               </h1>
               <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">

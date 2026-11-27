@@ -62,7 +62,7 @@ export function HeroCentered({ profile, certBadges }) {
         I build secure, self-hosted <span className="text-accent">cloud &amp; AI systems.</span>
       </h1>
       <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
-        Cloud &amp; Systems Engineer working in Azure, infrastructure as code, Kubernetes, RAG, and AI agent security. Based in {profile.location}.
+        Solutions Engineer working in Azure, infrastructure as code, Kubernetes, RAG, and AI agent security. Based in {profile.location}.
       </p>
       <div className="mt-6 flex justify-center"><Badges certBadges={certBadges} /></div>
       <div className="mt-7 flex flex-wrap items-center justify-center gap-5">
