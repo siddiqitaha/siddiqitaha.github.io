@@ -17,7 +17,7 @@ export const profile = {
   email: 'siddiqitaha1@gmail.com',
   github: 'https://github.com/siddiqitaha',
   linkedin: 'https://linkedin.com/in/siddiqitaha',
-  resumeUrl: '/resume.pdf?v=20261127', // bump the ?v= when the PDF changes so browsers refetch
+  resumeUrl: '/resume.pdf?v=20261127b', // bump the ?v= when the PDF changes so browsers refetch
 }
 
 // Short cert labels for the hero badges.
@@ -40,7 +40,7 @@ export const principles = [
 
 export const skills = [
   { group: 'Security & Zero Trust', items: ['SSO / SAML', 'Microsoft Entra ID', 'Conditional Access', 'RBAC', 'Azure Key Vault', 'Azure Firewall', 'NSGs', 'Bastion', 'Private Endpoints', 'Authelia', 'LLDAP', 'Tailscale', 'UFW'] },
-  { group: 'AI Security', items: ['Agentic AI governance', 'MCP security', 'AI red-teaming', 'AI BOM', 'Cisco AI Defense', 'DefenseClaw', 'Galileo Agent Control'] },
+  { group: 'AI Security', items: ['Agentic AI governance', 'MCP security', 'AI red-team scans (AI Defense validation)', 'AI BOM', 'Cisco AI Defense', 'DefenseClaw', 'Galileo Agent Control'] },
   { group: 'Frameworks', items: ['OWASP LLM Top 10', 'OWASP MCP Top 10', 'MITRE ATLAS'] },
   { group: 'AI Platform', items: ['LiteLLM gateway', 'vLLM', 'Ollama', 'Qdrant', 'ChromaDB', 'LangChain', 'LoRA / QLoRA'] },
   { group: 'Cloud & Infrastructure', items: ['Microsoft Azure', 'Azure landing zones', 'Hub-and-spoke VNets', 'Terraform', 'ARM templates', 'Ansible', 'Linux', 'Caddy', 'Cloudflare'] },
@@ -56,7 +56,8 @@ export const experience = [
     location: 'Remote',
     period: 'Nov 2024 - Present',
     points: [
-      'Prepared customer design sessions and high-level technical proposals for GPU AI factories (1,000+ GPU scale): requirements, network and power sizing, reference-architecture alignment, BoQ.',
+      'Deployed Cisco AI Defense for customer proofs of value: designed the implementation and use cases, ran demos and presentations, and answered security review questionnaires.',
+      'Co-authored high-level technical proposals for GPU AI factories (1,000+ GPU scale) and supported the customer design sessions: requirements, network and power sizing, reference-architecture alignment, BoQ.',
       'Built a three-layer lab on securing AI agents (sandbox boundary, egress control, content verdicts enforced before the tool call), with demo videos and a technical write-up.',
       'Built the AI agent governance layer: every tool call approved or blocked before it runs, fail-closed if the policy engine is down; decisions to Splunk, model turns scored in Galileo (Cisco AI Defense, Agent Control). Tested against skill injection, indirect prompt injection and exfiltration.',
       'Deployed LiteLLM as the single gateway for local and hosted models, with per-application keys, usage limits and request logging.',
