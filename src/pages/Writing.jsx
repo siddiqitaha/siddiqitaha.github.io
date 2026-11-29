@@ -22,7 +22,7 @@ export default function Writing() {
       </Reveal>
 
       <div className="mt-10 divide-y divide-line border-t border-line">
-        {posts.length === 0 && <p className="py-12 text-ink-soft">No posts yet — check back soon.</p>}
+        {posts.length === 0 && <p className="py-12 text-ink-soft">No posts yet. Check back soon.</p>}
         {posts.map((p, i) => (
           <Reveal key={p.slug} delay={i * 0.04}>
             <Link to={`/writing/${p.slug}`} className="group block py-6 transition hover:bg-muted/40">

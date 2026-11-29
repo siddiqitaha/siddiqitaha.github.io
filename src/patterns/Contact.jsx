@@ -40,8 +40,8 @@ export function ContactSplit({ profile }) {
             </a>
           )}
         </div>
-        <p className="mt-5 text-sm text-ink-soft">
-          📍 {profile.location} · <span className="font-medium text-accent">Open to roles</span>
+        <p className="mt-5 flex items-center gap-1.5 text-sm text-ink-soft">
+          <MapPin size={14} aria-hidden="true" />{profile.location} · <span className="font-medium text-accent">Open to roles</span>
         </p>
       </aside>
     </div>
@@ -95,7 +95,7 @@ export function ContactBanner({ profile }) {
   return (
     <div className="rounded-lg border border-line bg-muted p-8 text-center md:p-12">
       <h2 className="font-head text-3xl font-semibold tracking-tight md:text-4xl">Let's talk.</h2>
-      <p className="mx-auto mt-3 max-w-md text-ink-soft">Open to roles and collaborations — email is the quickest way to reach me.</p>
+      <p className="mx-auto mt-3 max-w-md text-ink-soft">Open to roles and collaborations. Email is the quickest way to reach me.</p>
       <a href={`mailto:${profile.email}`} className="btn-primary mt-6">{profile.email}</a>
       <div className="mt-5 flex justify-center gap-6 text-sm font-medium text-accent">
         <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>

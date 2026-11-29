@@ -90,7 +90,7 @@ export function ProjAccordion({ projects }) {
                 <Detail p={p} />
                 <div className="mt-5 flex items-center justify-between">
                   <Tags stack={p.stack} />
-                  {p.repo && <a href={p.repo} target="_blank" rel="noreferrer" className="text-sm font-medium text-accent">View code →</a>}
+                  {p.repo && <a href={p.repo} target="_blank" rel="noreferrer" className="text-sm font-medium text-accent">View the code</a>}
                 </div>
               </div>
             )}
