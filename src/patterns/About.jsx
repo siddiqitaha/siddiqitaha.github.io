@@ -12,7 +12,7 @@ function Education({ education }) {
         {education.map((e) => (
           <div key={e.school} className="grid grid-cols-12 items-baseline gap-3 py-4">
             <h3 className="col-span-12 font-semibold md:col-span-4">{e.school}</h3>
-            <p className="col-span-12 text-sm text-ink-soft md:col-span-6">{e.detail}{e.note ? ` — ${e.note}` : ''}</p>
+            <p className="col-span-12 text-sm text-ink-soft md:col-span-6">{e.detail}{e.note ? `. ${e.note}` : ''}</p>
             <span className="lbl col-span-12 md:col-span-2 md:text-right">{e.period}</span>
           </div>
         ))}

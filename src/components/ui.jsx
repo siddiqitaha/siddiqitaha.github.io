@@ -46,31 +46,11 @@ export function Button({ children, to, href, variant = 'primary', size, ...rest 
   return <button className={cls} {...rest}>{children}</button>
 }
 
-// ---- Mono label ----
-export function Label({ children, className = '' }) {
-  return <span className={`lbl ${className}`}>{children}</span>
-}
-
 // ---- Tech chip ----
 export function Badge({ children }) {
   return (
     <span className="rounded-sm bg-muted px-2 py-0.5 font-mono text-[11px] text-ink-soft">
       {children}
     </span>
-  )
-}
-
-// ---- Spec block row (key / value, value optionally a link) ----
-export function SpecRow({ label, value, accent = false, href }) {
-  const valueClass = `text-right text-sm font-medium ${accent ? 'text-accent' : 'text-ink'}`
-  const rendered = href ? (
-    <a href={href} target={href.startsWith('http') ? '_blank' : undefined}
-       rel="noreferrer" className="hover:text-accent">{value}</a>
-  ) : value
-  return (
-    <div className="flex items-center justify-between gap-4 py-3">
-      <dt className="lbl">{label}</dt>
-      <dd className={valueClass}>{rendered}</dd>
-    </div>
   )
 }

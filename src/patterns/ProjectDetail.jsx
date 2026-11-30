@@ -21,7 +21,7 @@ function Detail({ p }) {
     <div className="grid gap-6 md:grid-cols-3">
       <div>
         <p className="lbl">Problem</p>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{p.problem || '—'}</p>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{p.problem}</p>
       </div>
       <div>
         <p className="lbl">What I built</p>
@@ -35,7 +35,7 @@ function Detail({ p }) {
       </div>
       <div>
         <p className="lbl">Result</p>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{p.result || '—'}</p>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{p.result}</p>
       </div>
     </div>
   )

@@ -70,7 +70,7 @@ export function ExpAccordion({ experience }) {
               className="grid w-full grid-cols-12 items-baseline gap-2 py-4 text-left">
               <span className="col-span-12 font-semibold md:col-span-5">{j.role}</span>
               <span className="col-span-9 text-sm font-medium text-accent md:col-span-5">{j.company}</span>
-              <span className="lbl col-span-2 md:col-span-1 md:text-right">{j.period.split('–').pop().trim()}</span>
+              <span className="lbl col-span-2 md:col-span-1 md:text-right">{j.period.split(' - ').pop().trim()}</span>
               <ChevronDown size={16} className={`col-span-1 ml-auto shrink-0 transition ${isOpen ? 'rotate-180 text-accent' : 'text-ink-faint'}`} />
             </button>
             {isOpen && (

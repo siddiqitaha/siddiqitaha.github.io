@@ -17,7 +17,7 @@ export const profile = {
   email: 'siddiqitaha1@gmail.com',
   github: 'https://github.com/siddiqitaha',
   linkedin: 'https://linkedin.com/in/siddiqitaha',
-  resumeUrl: '/resume.pdf?v=20261127b', // bump the ?v= when the PDF changes so browsers refetch
+  resumeUrl: '/resume.pdf?v=20261130', // bump the ?v= when the PDF changes so browsers refetch
 }
 
 // Short cert labels for the hero badges.
@@ -199,10 +199,12 @@ const curatedProjects = [
 // sync by .github/workflows/deploy.yml, which runs scripts/fetch-pinned.mjs).
 // Falls back to the curated list above when nothing is pinned yet.
 const titleize = (s) => s.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+// Repo descriptions come from GitHub as written; the site's style uses no em or en dashes.
+const undash = (s) => s.replace(/\s*[—–]\s*/g, ': ')
 const fromPinned = (pinned || []).map((r) => ({
   slug: r.name,
-  name: nameOverrides[r.name] || titleize(r.name),
-  tagline: r.description || '',
+  name: undash(nameOverrides[r.name] || titleize(r.name)),
+  tagline: undash(r.description || ''),
   result: '',
   stack: r.topics && r.topics.length ? r.topics.slice(0, 6) : r.language ? [r.language] : [],
   repo: r.url,

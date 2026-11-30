@@ -4,7 +4,7 @@ export const nameOverrides = {
   'azure-terraform-demo': 'Azure Terraform Platform',
   'self-hosted-private-cloud': 'Self-Hosted Private Cloud',
   'runbookforge': 'RunbookForge',
-  'hermes-knowledge-brain': 'Hermes — Knowledge Brain',
+  'hermes-knowledge-brain': 'Hermes: Knowledge Brain',
   'rag_llama3': 'Local RAG (Llama 3)',
   'AI_Rag_Llama2': 'AI RAG (Llama 2)',
   'csv_rag': 'CSV RAG',
