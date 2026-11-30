@@ -29,7 +29,7 @@ export const bio = [
   'The last year has been AI infrastructure: a production RAG system over Arabic policy documents that refuses to answer rather than guess, and a security layer that approves or blocks an AI agent\'s tool calls before they run and records every decision. I also keep a lab of deliberately vulnerable MCP servers to test what security scanners actually catch.',
   'At Mannai, a Microsoft partner in Doha, that meant delivering Azure landing zones end to end for government and healthcare clients (design, IP addressing, migration plan, Terraform), assessing 254 servers for a public healthcare provider\'s move to Azure, and migrating 15+ .NET applications to App Service and AKS.',
   'At ZIACO I run a 13-service private cloud on one Linux server as the only infrastructure engineer, and I set up the team\'s shared GPU workstation as a jump server so five engineers get their own environment without anyone managing SSH keys by hand.',
-  'Canadian citizen based in Doha, open to Cloud, Infrastructure, AI Security and Solutions roles in Canada (remote or relocation) and the Gulf.',
+  'Canadian citizen based in Doha, open to Solutions Engineer roles in Azure, zero trust and AI security, in Canada (remote or relocation) and the Gulf.',
 ]
 
 export const principles = [
@@ -201,7 +201,9 @@ const curatedProjects = [
 const titleize = (s) => s.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 // Repo descriptions come from GitHub as written; the site's style uses no em or en dashes.
 const undash = (s) => s.replace(/\s*[—–]\s*/g, ': ')
-const fromPinned = (pinned || []).map((r) => ({
+// Pinned repos to keep off the site (older duplicates of a stronger project).
+const hiddenPinned = new Set(['rag_llama3'])
+const fromPinned = (pinned || []).filter((r) => !hiddenPinned.has(r.name)).map((r) => ({
   slug: r.name,
   name: undash(nameOverrides[r.name] || titleize(r.name)),
   tagline: undash(r.description || ''),
