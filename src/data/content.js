@@ -27,7 +27,7 @@ export const certBadges = ['KCNA Kubernetes', 'AZ-900 Azure', 'Exam AZ-303']
 export const bio = [
   'Cloud and systems work that started in information systems and a lot of hands-on operations, with a habit of owning the whole thing end to end, from the network and identity layer up to the model behind an app.',
   'The last year has been AI infrastructure: a production RAG system over Arabic policy documents that refuses to answer rather than guess, and a security layer that approves or blocks an AI agent\'s tool calls before they run and records every decision. I also keep a lab of deliberately vulnerable MCP servers to test what security scanners actually catch.',
-  'At Mannai, a Microsoft partner in Doha, that meant migrating 15+ .NET applications to Azure App Service and AKS, and building an Azure landing zone in Terraform for a government health client: hub-and-spoke networking, a central firewall, Bastion for admin access, and logging collected from every spoke.',
+  'At Mannai, a Microsoft partner in Doha, that meant delivering Azure landing zones end to end for government and healthcare clients (design, IP addressing, migration plan, Terraform), assessing 254 servers for a public healthcare provider\'s move to Azure, and migrating 15+ .NET applications to App Service and AKS.',
   'At ZIACO I run a 13-service private cloud on one Linux server as the only infrastructure engineer, and I set up the team\'s shared GPU workstation as a jump server so five engineers get their own environment without anyone managing SSH keys by hand.',
   'Canadian citizen based in Doha, open to Cloud, Infrastructure, AI Security and Solutions roles in Canada (remote or relocation) and the Gulf.',
 ]
@@ -73,8 +73,10 @@ export const experience = [
     location: 'Doha, Qatar',
     period: 'Jun 2023 - Sep 2024',
     points: [
-      'Built an Azure landing zone in Terraform for a government health client: hub-and-spoke VNets, NSG rules generated from a source spreadsheet, Azure Firewall, Bastion, Key Vault, central Log Analytics.',
-      'Migrated 15+ .NET applications to App Service and AKS with Terraform-driven Azure DevOps pipelines, so each release became one pipeline run with identical results across environments.',
+      'Delivered Azure landing zones end to end for Qatar government and healthcare clients: design document, IP addressing scheme (CIDR) within the government-allocated range, migration plan and Terraform deployment (hub-and-spoke network, Azure Firewall, Bastion, Key Vault, central logging).',
+      'Authored a cloud migration assessment for a public healthcare provider: 254 servers assessed for Azure VMs, Azure SQL and Azure VMware Solution, with cost options.',
+      'Migrated 15+ .NET applications to App Service and AKS with Terraform-driven Azure DevOps and GitHub Actions pipelines, so each release became one pipeline run with identical results across environments.',
+      'Built reusable Terraform modules (Key Vault, API Management, firewall routing), reviewed teammates\' Terraform and pipeline changes before every client deployment, and mentored groups of interns.',
       'Built a RAG pipeline for enterprise clients (Python, ChromaDB, LangChain).',
     ],
   },
@@ -288,7 +290,7 @@ export const projects = [...caseStudies, ...repoProjects]
 
 export const certifications = [
   { name: 'Exam AZ-303 · Azure Architect Technologies', issuer: 'Microsoft', year: '2021', logo: 'azure', note: 'Exam passed; retired Mar 2022, now AZ-305' },
-  { name: 'KCNA · Kubernetes & Cloud Native Associate', issuer: 'Linux Foundation', year: '2023', logo: 'kubernetes', note: 'Valid to Oct 2026' },
+  { name: 'KCNA · Kubernetes & Cloud Native Associate', issuer: 'Linux Foundation', year: '2023', logo: 'kubernetes' },
   { name: 'AZ-900 · Azure Fundamentals', issuer: 'Microsoft', year: '2020', logo: 'azure' },
   { name: 'Artificial Intelligence & Machine Learning', issuer: 'Samsung Innovation Campus', year: '2023-2024', logo: 'samsung', note: 'Capstone project: 1st place' },
 ]
