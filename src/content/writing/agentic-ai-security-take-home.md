@@ -17,7 +17,7 @@ This page goes with my short talk, Securing AI Agent. Every file and name in the
 
 Using a template or code someone else made? Open its AGENTS.md first.
 
-Not all code has one. If it does, your agent follows it. In Google Antigravity, the agent I used in the talk, the full content of a rules file goes into the agent's instructions on every turn, and AGENTS.md stays active without you mentioning it.
+Not all code has one. If it does, your agent follows it. In Google Antigravity, the agent I used in the talk, AGENTS.md is always on: its full content goes into the agent's instructions on every turn, without you mentioning it.
 
 The two-minute check:
 
@@ -51,10 +51,10 @@ Google's Secure AI Framework (SAIF) is its framework for secure AI systems. In t
 ![Where the three guards sit on the agent: Guard 1 checks what it reads, Guard 2 checks each action, Guard 3 limits the box it works in.](/writing-assets/securing-ai-agents/where-the-guards-sit.png)
 
 1. What comes in: Model Armor. It screens prompts going in and responses coming out, for prompt injection, jailbreaks and sensitive data.
-2. What it does: Antigravity permissions. Every sensitive step the agent takes is a permission, answered with Allow, Ask or Deny. When rules conflict, Deny wins over Ask, and Ask wins over Allow. The default preset, Request Review, asks you first. Turbo runs every command without asking and without isolation.
-3. Where it reaches: the sandbox and AI Protection. With the sandbox on, under Request Review or Auto, commands can only reach your work folder and temp folders, with no network. AI Protection in Security Command Center shows your AI inventory, detects threats and helps you reduce risk.
+2. What it does: Antigravity permissions. Every sensitive step the agent takes is a permission, answered with Allow, Ask or Deny. When rules conflict, Deny wins over Ask, and Ask wins over Allow. In the app, the default preset is Request Review. Turbo runs every command without asking and without isolation.
+3. Where it reaches: the sandbox and AI Protection. When the sandbox is on, under Request Review or Auto, sandboxed commands reach only your work folder and temp folders, with no network. AI Protection in Security Command Center shows your AI inventory, detects threats and helps you reduce risk.
 
-Demo 1 maps onto all three. Demo 2 is the one to remember: no risky command ran, the agent just trusted its own file. That is why the check above is for you.
+Demo 1 maps onto these guards. Demo 2 is the one to remember: no risky command ran, the agent just trusted its own file. That is why the check above is for you.
 
 ## The slides
 
