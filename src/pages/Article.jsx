@@ -21,6 +21,17 @@ const fmt = (d) => {
   }
 }
 
+// A Markdown image whose file is an .mp4 renders as a video player.
+const mdComponents = {
+  img: ({ node, src = '', alt, ...rest }) =>
+    src.endsWith('.mp4') ? (
+      <video src={src} controls playsInline preload="metadata" controlsList="nodownload" disablePictureInPicture
+        aria-label={alt} className="w-full rounded-lg bg-black" />
+    ) : (
+      <img src={src} alt={alt} {...rest} />
+    ),
+}
+
 export default function Article() {
   const { slug } = useParams()
   const post = getPost(slug)
@@ -53,7 +64,7 @@ export default function Article() {
       </Reveal>
 
       <article className="prose prose-slate mt-10 max-w-[42rem] prose-lg dark:prose-invert prose-headings:font-head prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-pre:rounded-lg prose-pre:border prose-pre:border-line prose-pre:bg-[#0d1117] prose-img:rounded-lg">
-        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[[rehypeHighlight, { languages, ignoreMissing: true }]]}>
+        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[[rehypeHighlight, { languages, ignoreMissing: true }]]} components={mdComponents}>
           {post.content}
         </ReactMarkdown>
       </article>
